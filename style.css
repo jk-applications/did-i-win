@@ -1,0 +1,156 @@
+/* Did I Win? (Colorado) — colors match the app icon and store header. */
+:root {
+  --blue: #002868;
+  --blue-light: #14469a;
+  --red: #bf0a30;
+  --gold: #ffd200;
+  --yellow: #ffd640;
+  --white: #ffffff;
+  --ink: #1b2333;
+  --muted: #5a6478;
+  --paper: #f5f7fb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+}
+
+a { color: var(--blue-light); }
+
+/* Top bar */
+.nav {
+  background: var(--blue);
+  border-bottom: 4px solid var(--gold);
+}
+.nav-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav img { width: 36px; height: 36px; border-radius: 8px; }
+.nav .brand { color: var(--white); font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+.nav .links { margin-left: auto; display: flex; gap: 20px; }
+.nav .links a { color: var(--white); text-decoration: none; opacity: 0.85; }
+.nav .links a:hover, .nav .links a[aria-current] { opacity: 1; color: var(--gold); }
+
+/* Header art: full width on a blue field so the cropped edges blend in */
+.hero { background: var(--blue); }
+.hero img { display: block; width: 100%; max-width: 1920px; margin: 0 auto; height: auto; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 60px; }
+
+h1, h2, h3 { color: var(--blue); line-height: 1.2; }
+h1 { font-size: 2.2rem; margin: 0 0 8px; }
+h2 { font-size: 1.5rem; margin: 48px 0 12px; }
+h3 { font-size: 1.1rem; margin: 24px 0 6px; }
+.lead { font-size: 1.2rem; color: var(--muted); margin-top: 0; }
+
+/* App Store button */
+.cta {
+  display: inline-block;
+  margin: 16px 0 8px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #8a0722;
+}
+.cta:hover { background: #d40f39; }
+.small { font-size: 0.9rem; color: var(--muted); }
+
+/* Feature cards */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 20px;
+  border-top: 5px solid var(--gold);
+  box-shadow: 0 2px 10px rgba(0, 40, 104, 0.08);
+}
+.card h3 { margin-top: 0; }
+.card p { margin: 0; color: var(--muted); }
+
+/* Screenshots */
+.shots {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.shots figure { margin: 0; text-align: center; }
+.shots img {
+  width: 240px;
+  height: auto;
+  border-radius: 28px;
+  border: 6px solid var(--blue);
+  box-shadow: 0 8px 24px rgba(0, 40, 104, 0.2);
+}
+.shots figcaption { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+
+.games { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.games li {
+  background: var(--blue);
+  color: var(--white);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+/* Callouts */
+.notice {
+  background: #fff8d6;
+  border-left: 5px solid var(--gold);
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin: 24px 0;
+}
+.contact {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 20px 24px;
+  border-left: 5px solid var(--red);
+  box-shadow: 0 2px 10px rgba(0, 40, 104, 0.08);
+}
+.placeholder { background: #ffe3e8; color: var(--red); padding: 1px 6px; border-radius: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; }
+
+details {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 10px 0;
+  box-shadow: 0 1px 6px rgba(0, 40, 104, 0.06);
+}
+summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+details p, details ul { color: var(--muted); }
+
+footer {
+  background: var(--blue);
+  color: rgba(255, 255, 255, 0.8);
+  border-top: 4px solid var(--red);
+  font-size: 0.85rem;
+}
+footer .inner { max-width: 1040px; margin: 0 auto; padding: 24px 20px; }
+footer a { color: var(--gold); }
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.7rem; }
+  .shots img { width: 70vw; }
+  .nav .links { gap: 14px; }
+}
